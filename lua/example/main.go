@@ -27,7 +27,7 @@ import (
 	"github.com/weakpixel/engine/god"
 )
 
-// worldJSON is a serialized GOD (doc/guide/ecs/game-object-definition.md#3-serialized-god).
+// worldJSON is a serialized GOD (doc/guide/god/game-object-definition.md#3-serialized-god).
 //
 //go:embed world.json
 var worldJSON []byte

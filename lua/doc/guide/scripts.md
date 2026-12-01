@@ -43,8 +43,8 @@ end
 | nested `object` | userdata onto the field (no copy) | assign its fields |
 | `array`, maps (`additionalProperties`), `x-go-type`, `x-preserve-unknown-fields` | Lua table, a **copy** (via JSON) | table, validated with `TypeSchema.Validate`, then decoded |
 | pointer / `nullable` | `nil` when null | `nil` stores null |
-| asset field (`format: "asset"`, see [GOD asset fields](https://github.com/weakpixel/engine/blob/main/doc/guide/ecs/game-object-definition.md#asset-fields)) | the key string, `""` if unset | a key string, resolved to a handle (`""` clears) |
-| entity reference (`ecs.Entity`, `format: "entity"`, see [GOD entity references](https://github.com/weakpixel/engine/blob/main/doc/guide/ecs/game-object-definition.md#entity-references)) | an entity handle, `nil` for the zero `Entity` | an entity handle or `nil`; a stale handle is an error |
+| asset field (`format: "asset"`, see [GOD asset fields](https://github.com/weakpixel/engine/blob/main/doc/guide/god/game-object-definition.md#asset-fields)) | the key string, `""` if unset | a key string, resolved to a handle (`""` clears) |
+| entity reference (`ecs.Entity`, `format: "entity"`, see [GOD entity references](https://github.com/weakpixel/engine/blob/main/doc/guide/god/game-object-definition.md#entity-references)) | an entity handle, `nil` for the zero `Entity` | an entity handle or `nil`; a stale handle is an error |
 | `x-runtime` field | as its type | as its type |
 
 Notes:
