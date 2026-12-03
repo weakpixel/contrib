@@ -30,6 +30,6 @@ return {
 | `Entity`, `GodScript<T>` | the entity handle and the table a script returns |
 | `world` | the [world API](world-api.md), one overload per object, so `world.get(e, "game:Hero")` is `game.Hero?` and `world.set(e, "game:Hero", "Weapon", {...})` checks the value |
 
-Types: `integer`, `number`, `string`, `boolean`, `T[]`, `table<string, T>`, `T?` (nullable), `any` for `x-go-type` / `x-preserve-unknown-fields`. A required nullable field and an optional field both read `Name?`, because Lua cannot tell them apart.
+Types: `integer`, `number`, `string`, `boolean`, `T[]`, `table<string, T>`, `T?` (nullable), `any` for `x-go-type` / `x-preserve-unknown-fields`. Every field of a generated component reads `Name?`, because a missing field takes its default. A hand-written schema that lists a field in `required` gets `Name` without the `?`.
 
 Add the tool to your module once with `go get -tool github.com/weakpixel/contrib/lua/cmd/ecslua`. Options: `-o file` (default `build/god.lua`, `-` is stdout), `-title text`. Inputs are GOD files (`*.god.json`), directories (searched recursively) or patterns such as `./...`; the default is `build/god`, where `wpix gen` writes them. Equal definitions in several files collapse into one, different ones under the same key are an error. The GOD files come from [`wpix gen`](https://github.com/weakpixel/engine/blob/main/doc/guide/tools.md#gen); the older `wpix doc --format lua` is gone.

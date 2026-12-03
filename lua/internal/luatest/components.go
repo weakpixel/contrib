@@ -5,8 +5,12 @@ import "github.com/weakpixel/ecs"
 // Point is a plain struct component.
 type Point struct{ X, Y float64 }
 
-// Delta is a second plain struct component.
-type Delta struct{ X, Y float64 }
+// Delta is a second plain struct component; Scale has a default.
+type Delta struct {
+	X, Y float64
+	// +game:default=1
+	Scale float64
+}
 
 // Counter is a plain component with integer and boolean fields.
 type Counter struct {
