@@ -9,7 +9,7 @@ tool (
 
 require (
 	github.com/weakpixel/ecs v0.0.2-0.20261116181306-538ee348430a
-	github.com/weakpixel/engine v0.0.0-20261203073230-66df17ababa7
+	github.com/weakpixel/engine v0.0.0-20261203172200-910c4bd1e9f1
 	github.com/yuin/gopher-lua v1.1.2
 )
 
