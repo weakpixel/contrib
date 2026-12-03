@@ -20,6 +20,9 @@ const maxTableDepth = 64 // guards against cyclic Lua tables
 // (nil, bool, float64, string, []any, map[string]any). The schema, if given,
 // decides whether an empty table is an array or an object.
 func luaToAny(v lua.LValue, s *god.TypeSchema, depth int) (any, error) {
+	if isColor(s) {
+		return colorToAny(v)
+	}
 	switch v := v.(type) {
 	case *lua.LNilType:
 		return nil, nil
@@ -235,6 +238,14 @@ func (rt *Runtime) assign(dst reflect.Value, s *god.TypeSchema, lv lua.LValue, p
 		dst.SetInt(int64(f))
 		return nil
 	case reflect.Uint, reflect.Uint8, reflect.Uint16, reflect.Uint32, reflect.Uint64:
+		if str, ok := lv.(lua.LString); ok && isColor(s) {
+			c, err := parseColor(string(str))
+			if err != nil {
+				return fmt.Errorf("%s: %w", path, err)
+			}
+			dst.SetUint(uint64(c))
+			return nil
+		}
 		f, err := wantInteger(lv, s, path)
 		if err != nil {
 			return err
