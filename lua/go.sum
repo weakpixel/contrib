@@ -34,8 +34,8 @@ github.com/weakpixel/asset v0.0.1 h1:PkIXVQgU2Jm8iqQQ75jy6u2W7YTLKkLttg54CwDXJww
 github.com/weakpixel/asset v0.0.1/go.mod h1:IWIyoGqh0kDCigC0dddKrsxV929ft9S/TX6f8MlJs5I=
 github.com/weakpixel/ecs v0.0.2-0.20261116181306-538ee348430a h1:7L9iR/HTopLtYMiFhCJe+0TmXgzJ+6JlmZJjRpjrXA8=
 github.com/weakpixel/ecs v0.0.2-0.20261116181306-538ee348430a/go.mod h1:iJRzQcdyAGwEnlk4mye+SKEul2CEG6X6i+THoivQjLE=
-github.com/weakpixel/engine v0.0.0-20261203172200-910c4bd1e9f1 h1:rdk31Ayf3qSC45YFz6c3J5xj5WxRL5McJrMCaGXKdJk=
-github.com/weakpixel/engine v0.0.0-20261203172200-910c4bd1e9f1/go.mod h1:dFVzakbZRGlGlTUZheP52jNqlPyLiddxMCS9W4WO5fY=
+github.com/weakpixel/engine v0.0.0-20261203182207-2d09b3755d7b h1:u6OC+1hyMoVK2eaEPl+Lvu7MMr+v7vCEWAtcWk7UQp0=
+github.com/weakpixel/engine v0.0.0-20261203182207-2d09b3755d7b/go.mod h1:dFVzakbZRGlGlTUZheP52jNqlPyLiddxMCS9W4WO5fY=
 github.com/yuin/gopher-lua v1.1.2 h1:yF/FjE3hD65tBbt0VXLE13HWS9h34fdzJmrWRXwobGA=
 github.com/yuin/gopher-lua v1.1.2/go.mod h1:7aRmXIWl37SqRf0koeyylBEzJ+aPt8A+mmkQ4f1ntR8=
 go.yaml.in/yaml/v3 v3.0.4/go.mod h1:DhzuOOF2ATzADvBadXxruRBLzYTpT36CKvDb3+aBEFg=
