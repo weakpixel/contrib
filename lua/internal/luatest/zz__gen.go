@@ -20,7 +20,7 @@ var (
 )
 
 func init() {
-	s0 := god.MustParseSchema(`{"type":"object","properties":{"Active":{"type":"boolean"},"Current":{"type":"integer","format":"int64"},"Max":{"type":"integer","format":"int64"}},"required":["Current","Max","Active"]}`)
+	s0 := god.MustParseSchema(`{"type":"object","properties":{"Active":{"type":"boolean"},"Current":{"type":"integer","format":"int64"},"Max":{"type":"integer","format":"int64"}}}`)
 	god.RegisterComponent(god.ComponentSchema{
 		Group:     "test",
 		Name:      "Counter",
@@ -29,7 +29,7 @@ func init() {
 		Schema:    s0,
 		Decode:    god.DecodeFunc[Counter](),
 	})
-	s1 := god.MustParseSchema(`{"type":"object","properties":{"X":{"type":"number","format":"double"},"Y":{"type":"number","format":"double"}},"required":["X","Y"]}`)
+	s1 := god.MustParseSchema(`{"type":"object","properties":{"Scale":{"type":"number","format":"double","default":1},"X":{"type":"number","format":"double"},"Y":{"type":"number","format":"double"}}}`)
 	god.RegisterComponent(god.ComponentSchema{
 		Group:     "test",
 		Name:      "Delta",
@@ -38,7 +38,7 @@ func init() {
 		Schema:    s1,
 		Decode:    god.DecodeFunc[Delta](),
 	})
-	s2 := god.MustParseSchema(`{"type":"object","properties":{"Value":{"type":"integer","format":"int64"}},"required":["Value"]}`)
+	s2 := god.MustParseSchema(`{"type":"object","properties":{"Value":{"type":"integer","format":"int64"}}}`)
 	god.RegisterComponent(god.ComponentSchema{
 		Group:     "test",
 		Name:      "Extra",
@@ -47,7 +47,7 @@ func init() {
 		Schema:    s2,
 		Decode:    god.DecodeFunc[Extra](),
 	})
-	s3 := god.MustParseSchema(`{"type":"object","properties":{"Name":{"type":"string"},"Nested":{"type":"object","nullable":true,"properties":{"Name":{"type":"string"}},"required":["Name"]}},"required":["Name"]}`)
+	s3 := god.MustParseSchema(`{"type":"object","properties":{"Name":{"type":"string"},"Nested":{"type":"object","nullable":true,"properties":{"Name":{"type":"string"}}}}}`)
 	god.RegisterComponent(god.ComponentSchema{
 		Group:     "test",
 		Name:      "Label",
@@ -56,7 +56,7 @@ func init() {
 		Schema:    s3,
 		Decode:    god.DecodeFunc[Label](),
 	})
-	s4 := god.MustParseSchema(`{"type":"object","properties":{"Float":{"type":"number","format":"double"},"Int":{"type":"integer","format":"int64"}},"required":["Float","Int"]}`)
+	s4 := god.MustParseSchema(`{"type":"object","properties":{"Float":{"type":"number","format":"double"},"Int":{"type":"integer","format":"int64"}}}`)
 	god.RegisterComponent(god.ComponentSchema{
 		Group:     "test",
 		Name:      "Optional",
@@ -65,7 +65,7 @@ func init() {
 		Schema:    s4,
 		Decode:    god.DecodeFunc[Optional](),
 	})
-	s5 := god.MustParseSchema(`{"type":"object","properties":{"X":{"type":"number","format":"double"},"Y":{"type":"number","format":"double"}},"required":["X","Y"]}`)
+	s5 := god.MustParseSchema(`{"type":"object","properties":{"X":{"type":"number","format":"double"},"Y":{"type":"number","format":"double"}}}`)
 	god.RegisterComponent(god.ComponentSchema{
 		Group:     "test",
 		Name:      "Point",
@@ -74,7 +74,7 @@ func init() {
 		Schema:    s5,
 		Decode:    god.DecodeFunc[Point](),
 	})
-	s6 := god.MustParseSchema(`{"type":"object","properties":{"Distance":{"type":"number","format":"double"},"Target":{"type":"string","format":"entity","nullable":true}},"required":["Distance"]}`)
+	s6 := god.MustParseSchema(`{"type":"object","properties":{"Distance":{"type":"number","format":"double"},"Target":{"type":"string","format":"entity","nullable":true}}}`)
 	god.RegisterComponent(god.ComponentSchema{
 		Group:     "test",
 		Name:      "Ref",

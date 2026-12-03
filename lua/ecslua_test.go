@@ -213,6 +213,30 @@ func TestWorldSpawnValidates(t *testing.T) {
 			t.Fatalf("tagged objs = %d, want 1 (the Lua-spawned one)", tagged)
 		}
 	})
+	t.Run("missing fields take their defaults", func(t *testing.T) {
+		f := newFixture(t, ecslua.Options{})
+		f.objs.NewEntity(obj(10))
+		f.run(`return { object = "test:TestObject", update = function() world.spawn("test:TestObject", {
+			Point = {X = 1, Y = 2}, Counter = {Current = 5}, Delta = {X = 3}, Label = {Name = "Rex"},
+		}) end }`)
+		f.noErr()
+		spawned := 0
+		for _, o := range f.objs.Each() {
+			if o.Delta.X != 3 {
+				continue // the entity made in Go
+			}
+			spawned++
+			if *o.Delta != (luatest.Delta{X: 3, Scale: 1}) {
+				t.Errorf("Delta = %+v, want X 3, Y 0 and Scale 1 (its default)", *o.Delta)
+			}
+			if *o.Counter != (luatest.Counter{Current: 5}) {
+				t.Errorf("Counter = %+v, want Current 5 and zero values", *o.Counter)
+			}
+		}
+		if spawned != 1 {
+			t.Fatalf("spawned objs = %d, want 1", spawned)
+		}
+	})
 	t.Run("invalid component", func(t *testing.T) {
 		f := newFixture(t, ecslua.Options{})
 		f.objs.NewEntity(obj(10))

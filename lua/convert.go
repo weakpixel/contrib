@@ -95,15 +95,6 @@ func tableToAny(t *lua.LTable, s *god.TypeSchema, depth int) (any, error) {
 		}
 		out[string(ks)] = e
 	})
-	if firstErr == nil && s != nil {
-		// Lua cannot store nil in a table, so a required field that may be
-		// null is null when absent (the JSON form of an unset pointer).
-		for _, name := range s.Required {
-			if _, present := out[name]; !present && s.Properties[name] != nil && s.Properties[name].Nullable {
-				out[name] = nil
-			}
-		}
-	}
 	return out, firstErr
 }
 

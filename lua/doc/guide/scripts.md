@@ -52,7 +52,7 @@ Notes:
 - Unknown fields raise `lua: unknown field <Comp>.<name>`.
 - You cannot assign a whole component (`hero.Health = 1`): set its fields, or use [`world.set`](world-api.md).
 - Lua numbers are float64: an `int64` above 2^53 loses precision on read.
-- **Required nullable fields.** Lua cannot store `nil` in a table, so when a table is converted (`world.spawn`, `world.set`, or assigning a table to a field), a *required* field that the schema marks `nullable` and that is absent from the table is stored as `null`. `Companion = {Name = "Rex"}` is valid although `Attachment` is required.
+- **Missing fields take their defaults.** When a table is converted (`world.spawn`, `world.set`, or assigning a table to a field), a field left out of it takes its `+game:default`, or the Go zero value when it has none, as in a level file (see [GOD defaults](https://github.com/weakpixel/engine/blob/main/doc/guide/god/game-object-definition.md#defaults)). A nested table is filled the same way, so `Transform = {Pos = {X = 4, Y = 8}}` gets `Scale` 1. An absent pointer field is `nil`. Unknown fields stay an error.
 
 ## Readonly components
 

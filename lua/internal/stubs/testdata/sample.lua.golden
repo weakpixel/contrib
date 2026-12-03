@@ -21,37 +21,37 @@
 
 --- A transform with a name.
 ---@class god.ext.Transform
----@field Label string
+---@field Label? string
 
 ---@class god.game.Companion
 ---@field Attachment? god.game.Companion.Attachment
----@field Name string
+---@field Name? string
 ---@field Owner? Entity The object that owns the companion.
 ---@field Tags? string[]
 
 ---@class god.game.Companion.Attachment
----@field Name string
+---@field Name? string
 
 --- Health is hit points.
 ---
 --- It never drops below zero.
 ---@class god.game.Health
----@field Current integer
----@field Max integer
+---@field Current? integer
+---@field Max? integer
 
 --- Score is not used by any object yet.
 ---@class god.game.Score
----@field Mode integer How points are counted.
----@field Points integer
+---@field Mode? integer How points are counted.
+---@field Points? integer
 
 --- Transform is a position.
 ---@class god.game.Transform
----@field X number Horizontal | position.
----@field Y number
+---@field X? number Horizontal | position.
+---@field Y? number
 
 ---@class god.game.Weapon
 ---@field Cooldown? number
----@field Damage number
+---@field Damage? number
 ---@field Icon? string
 
 --- Thing has its own Transform.
