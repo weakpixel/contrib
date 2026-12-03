@@ -72,6 +72,7 @@ func TestLuaType(t *testing.T) {
 		{"map of objects", `{"type":"object","additionalProperties":{"type":"object","properties":{"A":{"type":"string"}}}}`, "table<string, N>", []string{"N"}},
 		{"empty object", `{"type":"object"}`, "table", nil},
 		{"x-go-type", `{"x-go-type":"time.Time"}`, "any", nil},
+		{"color", `{"type":"string","format":"color"}`, "integer", nil},
 		{"preserve unknown", `{"x-preserve-unknown-fields":true}`, "any", nil},
 	}
 	for _, tt := range tests {

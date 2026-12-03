@@ -17,6 +17,23 @@ type Pack struct {
 	Tags  map[string]int64
 	Slot  *PackSlot
 	Box   PackBox `json:"box"`
+	Tint  Paint
+	Ramp  []Paint
+}
+
+// Paint is a packed 0xRRGGBBAA color written as "#rrggbbaa", like
+// gfx.Color (schema format "color").
+type Paint uint32
+
+func (c Paint) MarshalText() ([]byte, error) { return fmt.Appendf(nil, "#%08x", uint32(c)), nil }
+
+func (c *Paint) UnmarshalText(b []byte) error {
+	var v uint32
+	if _, err := fmt.Sscanf(string(b), "#%08x", &v); err != nil {
+		return err
+	}
+	*c = Paint(v)
+	return nil
 }
 
 type PackSlot struct{ Name string }
@@ -38,7 +55,9 @@ func registerPack(t *testing.T) *ecs.World {
 					"Items": {"type": "array", "items": {"type": "string"}, "nullable": true},
 					"Tags":  {"type": "object", "additionalProperties": {"type": "integer", "format": "int64"}, "nullable": true},
 					"Slot":  {"type": "object", "nullable": true, "properties": {"Name": {"type": "string"}}, "required": ["Name"]},
-					"box":   {"type": "object", "properties": {"W": {"type": "number"}, "H": {"type": "number"}}, "required": ["W", "H"]}
+					"box":   {"type": "object", "properties": {"W": {"type": "number"}, "H": {"type": "number"}}, "required": ["W", "H"]},
+					"Tint":  {"type": "string", "format": "color"},
+					"Ramp":  {"type": "array", "items": {"type": "string", "format": "color"}, "nullable": true}
 				},
 				"required": ["Count", "Items", "Tags", "Slot", "box"]
 			}`),
@@ -91,6 +110,24 @@ func TestFieldKinds(t *testing.T) {
 			t.Fatalf("pack after writes = %+v slot=%+v", got, got.Slot)
 		}
 	})
+	t.Run("colors", func(t *testing.T) {
+		ecs.SetComp(world, e, Pack{Tint: 0x11223344, Ramp: []Paint{0xff0000ff}})
+		run(t, `
+			if p.Tint ~= 0x11223344 then error("Tint reads " .. tostring(p.Tint)) end
+			if p.Ramp[1] ~= "#ff0000ff" then error("Ramp reads " .. tostring(p.Ramp[1])) end
+			p.Tint = 0xff8080ff`)
+		check(t, "")
+		if got := ecs.GetComp[Pack](world, e).Tint; got != 0xff8080ff {
+			t.Fatalf("Tint = %#x after an integer write", uint32(got))
+		}
+		run(t, `p.Tint = "#ff8000"
+			p.Ramp = {0x00ff0080, "#0000ffff"}`)
+		check(t, "")
+		got := ecs.GetComp[Pack](world, e)
+		if got.Tint != 0xff8000ff || len(got.Ramp) != 2 || got.Ramp[0] != 0x00ff0080 || got.Ramp[1] != 0x0000ffff {
+			t.Fatalf("after string writes Tint=%#x Ramp=%x", uint32(got.Tint), got.Ramp)
+		}
+	})
 	t.Run("nullable pointer", func(t *testing.T) {
 		run(t, `p.Slot = nil`)
 		check(t, "")
@@ -111,6 +148,10 @@ func TestFieldKinds(t *testing.T) {
 		{"nested unknown field", `p.box = {W = 1, H = 2, Z = 3}`, "$.box: unknown property \"Z\""},
 		{"mixed keys", `p.Items = {"a", x = 1}`, "mixes array and object keys"},
 		{"function value", `p.Items = {print}`, "unsupported value"},
+		{"color string", `p.Tint = "red"`, `$.Tint: color "red" is not #rrggbbaa or #rrggbb`},
+		{"color range", `p.Tint = -1`, "$.Tint: -1 is out of range"},
+		{"color in table", `p.Ramp = {1.5}`, "$.Ramp: [0]: color 1.5 is not a 0xRRGGBBAA integer"},
+		{"color string in table", `p.Ramp = {"red"}`, `$.Ramp[0]: color "red" is not #rrggbbaa or #rrggbb`},
 	}
 	for _, tc := range errTests {
 		t.Run(tc.name, func(t *testing.T) {

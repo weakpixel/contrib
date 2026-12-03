@@ -159,6 +159,8 @@ func luaType(s *god.TypeSchema, name string, nested *[]luaNested) string {
 		return "any"
 	case s.Format == god.FormatEntity:
 		t = "Entity" // ecs.Entity fields read as entity handles in Lua
+	case s.Format == god.FormatColor:
+		t = "integer" // a gfx.Color reads as its packed 0xRRGGBBAA value
 	case s.Type == "string":
 		t = "string"
 	case s.Type == "integer":

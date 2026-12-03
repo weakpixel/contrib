@@ -46,6 +46,7 @@ end
 | asset field (`format: "asset"`, see [GOD asset fields](https://github.com/weakpixel/engine/blob/main/doc/guide/god/game-object-definition.md#asset-fields)) | the key string, `""` if unset | a key string, resolved to a handle (`""` clears) |
 | entity reference (`ecs.Entity`, `format: "entity"`, see [GOD entity references](https://github.com/weakpixel/engine/blob/main/doc/guide/god/game-object-definition.md#entity-references)) | an entity handle, `nil` for the zero `Entity` | an entity handle or `nil`; a stale handle is an error |
 | `x-runtime` field | as its type | as its type |
+| color (`gfx.Color`, `format: "color"`, see [GOD colors](https://github.com/weakpixel/engine/blob/main/doc/guide/god/game-object-definition.md#colors)) | the packed `0xRRGGBBAA` integer; inside an array or map (a JSON copy) the `"#rrggbbaa"` string | an integer `0xRRGGBBAA` or a string `"#rrggbbaa"` (`"#rrggbb"` is opaque) |
 
 Notes:
 
