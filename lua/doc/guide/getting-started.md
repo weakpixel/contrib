@@ -47,6 +47,12 @@ s.Run(world, time.Second/60)
 
 `NewSystem` loads and checks the script in `Init` (the first `Run`), so a typo in `object` or a missing `update` surfaces before the first tick.
 
+With the weakpixel engine's `game.Engine`, add it to a stage through `game.Wrap`, which runs a `system.Runner` among the game's systems:
+
+```go
+e.AddRunner(game.StageSimulate, game.Wrap(rt.NewSystem("scripts/regen.lua")))
+```
+
 ## 4. Spawn from Lua
 
 ```lua
