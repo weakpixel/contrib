@@ -10,7 +10,7 @@ go get github.com/weakpixel/contrib/lua
 import ecslua "github.com/weakpixel/contrib/lua"
 ```
 
-A Lua system is a `system.Runner`, so it plugs into the weakpixel engine's stages with `AddRunner`. How to write the script and the Go side: [Getting started](doc/guide/getting-started.md).
+A Lua system is a `system.Runner`, so it plugs into any `system.Schedule`, and into the weakpixel engine's stages with `e.AddRunner(game.StageSimulate, game.Wrap(rt.NewSystem(...)))`. How to write the script and the Go side: [Getting started](doc/guide/getting-started.md).
 
 - **Using it:** [Lua guide](doc/guide/README.md).
 - **How it is built:** [Lua binding design](doc/design.md).
