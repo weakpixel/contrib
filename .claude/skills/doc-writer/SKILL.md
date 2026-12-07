@@ -6,11 +6,11 @@ model: haiku
 
 # Documentation writer
 
-Write documentation for a module of this repository (for example `lua/`). This skill may run on a small model, so keep to the rules below and verify claims against the code instead of guessing.
+Write documentation for a module of this repository (for example `<module>/`). This skill may run on a small model, so keep to the rules below and verify claims against the code instead of guessing.
 
 ## Before writing
 
-1. Read the page you will change, in the doc folder of the module (`lua/doc/guide/`, `lua/doc/design.md`).
+1. Read the page you will change, in the doc folder of the module (`<module>/doc/guide/`, `<module>/doc/design.md`).
 2. Decide the home: the module's `doc/guide/` for users (public API and behavior), its `doc/design.md` for how and why it is built, its `README.md` for the overview and quick start. Every topic has one home; link to it instead of repeating it.
 3. Read the code the text describes (exported identifiers, panic messages, defaults). Never document behavior you have not seen in the code or the spec.
 

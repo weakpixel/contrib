@@ -4,14 +4,13 @@ Contributions to the [Weakpixel engine](https://github.com/weakpixel/engine): op
 
 | Folder | Module | What |
 | --- | --- | --- |
-| [lua](lua/README.md) | `github.com/weakpixel/contrib/lua` | Lua (GopherLua) systems driven by registered Game Object schemas, and LuaLS stubs for editors |
 
 ```bash
 make all         # every module: generate, fmt, vet, test -race
 make wasm-test   # every module under GOOS=js GOARCH=wasm (Node)
 ```
 
-Modules are tagged per folder (`lua/v0.0.1`). The first tag is pushed by the maintainer.
+Modules are tagged per folder (`<module>/v0.0.1`). The first tag is pushed by the maintainer.
 
 ## Adding a contribution
 

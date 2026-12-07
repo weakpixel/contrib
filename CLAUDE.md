@@ -4,7 +4,7 @@ Optional add-on modules for the Weakpixel engine (repository weakpixel/engine). 
 
 | Path | What |
 | --- | --- |
-| `lua/` | Module `github.com/weakpixel/contrib/lua`, package `ecslua`: Lua (GopherLua) systems driven by GOD schemas. `internal/stubs` and `cmd/ecslua` write LuaLS stubs; `internal/luatest` and `example/game` are test Game Objects generated with `wpix gen` |
+| `<module>/` | One add-on module: its own `go.mod`, README, `doc/` and tests. Listed in `MODULES` in the root `Makefile` and in the table of `README.md` |
 
 ## The docs are the spec
 
@@ -15,7 +15,7 @@ Each module's `doc/` is its spec: `doc/guide/` for users, `doc/design.md` for ho
 ```bash
 make all         # every module: go generate, fmt, vet, test -race
 make wasm-test   # every module under GOOS=js GOARCH=wasm (Node)
-make -C lua bench
+make -C <module> bench   # where a module has benchmarks
 ```
 
 Run `make all` and `make wasm-test` once before opening a PR; CI runs both and fails on a generate or gofmt diff. While iterating, run only the tests of the package you changed.
@@ -25,10 +25,9 @@ Run `make all` and `make wasm-test` once before opening a PR; CI runs both and f
 - **Weakpixel engine changes go to weakpixel/engine first.** A contribution that needs a weakpixel engine change waits for the weakpixel engine PR to merge, then bumps `github.com/weakpixel/engine` in its `go.mod`. Work on both with an untracked `go.work`, never a committed `replace`. The weakpixel engine is pinned at a pseudo-version of its `main` until it is tagged.
 - **Nothing in the weakpixel engine depends on a contribution.** The weakpixel engine links to them in docs only.
 - **One module per folder, no shared code between modules.** A new contribution is added to `MODULES` in the root `Makefile` and to the table in `README.md`.
-- **Lua module:** from the weakpixel engine module it may import only `god` (`deps_test.go` enforces it, so no Ebiten in its dependency list); no cgo, it must build for js/wasm.
 - **Never hand-edit a generated file** (`zz__gen.go`, GOD files): run `go generate ./...`.
 - **Build outputs go into `build/`** (`go build -o build/<name>`), which is ignored. Never commit binaries or `*.test` files. Before every commit run `git status --short` and `git diff --cached --stat`, and stage files by name, not with `git add -A` or `git add .`.
-- **Versions stay 0.** No tag or release without the maintainer's word (module-folder tags such as `lua/v0.0.1`), and no backward compatibility shims before a release.
+- **Versions stay 0.** No tag or release without the maintainer's word (module-folder tags such as `<module>/v0.0.1`), and no backward compatibility shims before a release.
 - **No attribution and no names:** no Co-Authored-By, Claude-Session or "Generated with" lines in commits, PRs, docs or code; never mention a person's name in any document, commit or PR; no hidden HTML markers or comments anywhere. Branch names, tags, commits and PR titles never contain "claude".
 
 ## Code quality
